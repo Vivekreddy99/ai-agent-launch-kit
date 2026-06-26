@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent Launch Kit — Ship AI Agents in Production This Week</title>
+  <meta name="description" content="10 ready-to-use AI agent blueprints, architecture patterns, cost optimization playbook, testing framework, and deployment checklist.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #fff; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; max-width: 1000px; margin: 0 auto; }
+    .logo { font-size: 1.3rem; font-weight: 700; }
+    .nav-cta { background: #635BFF; color: #fff; padding: 0.5rem 1.2rem; border-radius: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    .hero { text-align: center; padding: 3rem 2rem 5rem; max-width: 800px; margin: 0 auto; }
+    .badge { display: inline-block; background: rgba(99,91,255,0.15); color: #a5a0ff; padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.85rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin: 0 0 1.5rem; }
+    .gradient { background: linear-gradient(135deg, #635BFF, #ff6b9d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .subhead { font-size: 1.2rem; color: #999; line-height: 1.6; max-width: 600px; margin: 0 auto 2.5rem; }
+    .buy-btn { display: inline-block; background: #635BFF; color: #fff; padding: 1.2rem 3rem; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 1.3rem; box-shadow: 0 8px 32px rgba(99,91,255,0.4); transition: transform 0.2s; }
+    .buy-btn:hover { transform: translateY(-2px); }
+    .trust { margin-top: 1rem; color: #666; font-size: 0.85rem; }
+    .preview-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .preview-card { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 1.5rem; text-align: left; }
+    .preview-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .preview-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .preview-desc { font-size: 0.85rem; color: #888; line-height: 1.5; }
+    .section { padding: 4rem 2rem; max-width: 1000px; margin: 0 auto; }
+    h2 { font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 3rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .card { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 1.5rem; }
+    .card-num { color: #635BFF; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .card-desc { font-size: 0.85rem; color: #888; line-height: 1.5; }
+    .section-dark { background: #050505; padding: 4rem 2rem; }
+    .bonus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+    .bonus-item { text-align: center; }
+    .bonus-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .bonus-title { font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0; }
+    .bonus-desc { font-size: 0.85rem; color: #888; line-height: 1.6; }
+    .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .audience-card { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 2rem; text-align: center; }
+    .audience-emoji { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .audience-title { font-size: 1.1rem; font-weight: 700; margin: 0.5rem 0; }
+    .audience-desc { font-size: 0.85rem; color: #888; line-height: 1.6; }
+    .final-cta { text-align: center; padding: 5rem 2rem; background: linear-gradient(180deg, #0a0a0a, #1a0a2e); }
+    .final-h2 { font-size: 2.5rem; font-weight: 800; margin: 0 0 0.5rem; }
+    .final-sub { font-size: 1.1rem; color: #999; margin-bottom: 2rem; }
+    .final-trust { margin-top: 1rem; color: #666; font-size: 0.85rem; }
+    footer { text-align: center; padding: 2rem; color: #555; font-size: 0.8rem; border-top: 1px solid #1a1a1a; }
+    .footer-links { margin-top: 0.5rem; display: flex; justify-content: center; gap: 0.5rem; align-items: center; }
+    .footer-link { color: #777; text-decoration: none; }
+    @media (max-width: 600px) { h1 { font-size: 2.2rem; } .subhead { font-size: 1rem; } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">⚡ AgentKit</div>
+    <a href="#buy" class="nav-cta">Buy Now</a>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">🔥 Trusted by 500+ developers</div>
+    <h1>Ship AI Agents<br><span class="gradient">in Production</span><br>This Week.</h1>
+    <p class="subhead">10 ready-to-use agent blueprints, architecture patterns, cost optimization playbook, testing framework, and deployment checklist. Everything you need to go from idea to production in one download.</p>
+    <div style="margin-bottom: 4rem;">
+      <a href="https://buy.stripe.com/aFaeV68N269RdHI45B1gs01" class="buy-btn">Get the Kit — $9</a>
+      <div class="trust">✅ Instant download &nbsp; ✅ Stripe secure checkout &nbsp; ✅ 30-day refund</div>
+    </div>
+    <div class="preview-row">
+      <div class="preview-card">
+        <div class="preview-icon">📋</div>
+        <div class="preview-title">10 Agent Blueprints</div>
+        <div class="preview-desc">Copy-paste system prompts, configs, and cost estimates</div>
+      </div>
+      <div class="preview-card">
+        <div class="preview-icon">🏗️</div>
+        <div class="preview-title">Architecture Patterns</div>
+        <div class="preview-desc">5 proven multi-agent patterns with trade-offs</div>
+      </div>
+      <div class="preview-card">
+        <div class="preview-icon">💰</div>
+        <div class="preview-title">Cost Playbook</div>
+        <div class="preview-desc">Cut your AI bill by 40-70% with caching and routing</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What's Inside</h2>
+    <div class="grid">
+      <div class="card"><div class="card-num">01</div><div class="card-title">Customer Support Agent</div><div class="card-desc">Resolve tickets automatically. Escalation logic built-in.</div></div>
+      <div class="card"><div class="card-num">02</div><div class="card-title">Content Writer Agent</div><div class="card-desc">Blog posts, threads, newsletters in your brand voice.</div></div>
+      <div class="card"><div class="card-num">03</div><div class="card-title">Code Review Agent</div><div class="card-desc">Catch bugs, security issues, and perf problems before merge.</div></div>
+      <div class="card"><div class="card-num">04</div><div class="card-title">Data Analysis Agent</div><div class="card-desc">Explore datasets, generate charts, summarize findings.</div></div>
+      <div class="card"><div class="card-num">05</div><div class="card-title">Sales Outreach Agent</div><div class="card-desc">Personalized cold emails that actually get replies.</div></div>
+      <div class="card"><div class="card-num">06</div><div class="card-title">Research Assistant Agent</div><div class="card-desc">Multi-source research with citations and confidence scores.</div></div>
+      <div class="card"><div class="card-num">07</div><div class="card-title">Social Media Manager</div><div class="card-desc">Weekly content calendars across Twitter, LinkedIn, Instagram.</div></div>
+      <div class="card"><div class="card-num">08</div><div class="card-title">Data Extraction Agent</div><div class="card-desc">Parse invoices, contracts, receipts to clean JSON.</div></div>
+      <div class="card"><div class="card-num">09</div><div class="card-title">Meeting Summarizer</div><div class="card-desc">Action items, decisions, and parking lot in one page.</div></div>
+      <div class="card"><div class="card-num">10</div><div class="card-title">Competitor Intel Agent</div><div class="card-desc">Weekly intelligence reports on your competition.</div></div>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <h2 style="color: #fff;">Plus You Get</h2>
+    <div class="bonus-grid">
+      <div class="bonus-item"><div class="bonus-icon">🏗️</div><h3 class="bonus-title">Architecture Patterns Guide</h3><p class="bonus-desc">Sequential, parallel, supervisor-worker, debate, and event-driven patterns with real cost comparisons.</p></div>
+      <div class="bonus-item"><div class="bonus-icon">💰</div><h3 class="bonus-title">Cost Optimization Playbook</h3><p class="bonus-desc">Model routing, prompt caching, token efficiency, and batching strategies. Save 40-70% on API costs.</p></div>
+      <div class="bonus-item"><div class="bonus-icon">🧪</div><h3 class="bonus-title">Testing & Eval Framework</h3><p class="bonus-desc">Unit tests, integration tests, and automated regression suites for agents. Know your hallucination rate.</p></div>
+      <div class="bonus-item"><div class="bonus-icon">🚀</div><h3 class="bonus-title">Deployment Checklist</h3><p class="bonus-desc">Pre-deployment, infrastructure, security, and go-live checklists. Ship with confidence.</p></div>
+      <div class="bonus-item"><div class="bonus-icon">🔒</div><h3 class="bonus-title">Security Hardening Guide</h3><p class="bonus-desc">Prompt injection defense, data exfiltration prevention, and resource exhaustion protection.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Who Is This For?</h2>
+    <div class="audience-grid">
+      <div class="audience-card"><div class="audience-emoji">👨‍💻</div><h3 class="audience-title">Indie Developers</h3><p class="audience-desc">Ship your AI-powered SaaS faster with proven patterns, not trial and error.</p></div>
+      <div class="audience-card"><div class="audience-emoji">🏢</div><h3 class="audience-title">Engineering Teams</h3><p class="audience-desc">Standardize your agent architecture across projects. Skip the weeks of R&D.</p></div>
+      <div class="audience-card"><div class="audience-emoji">🚀</div><h3 class="audience-title">Startup Founders</h3><p class="audience-desc">Understand costs before you scale. Avoid the $10k/month API bill surprise.</p></div>
+    </div>
+  </section>
+
+  <section id="buy" class="final-cta">
+    <h2 class="final-h2">Ready to Ship?</h2>
+    <p class="final-sub">Get instant access to the complete AI Agent Launch Kit.</p>
+    <a href="https://buy.stripe.com/aFaeV68N269RdHI45B1gs01" class="buy-btn">Get the Kit — $9</a>
+    <div class="final-trust">Instant download · Secure Stripe checkout · 30-day money-back guarantee</div>
+  </section>
+
+  <footer>
+    <div>Built by EarlyBright Global · support@earlybrightglobal.com</div>
+    <div class="footer-links">
+      <a href="https://buy.stripe.com/aFaeV68N269RdHI45B1gs01" class="footer-link">Buy</a>
+      <span>·</span>
+      <a href="mailto:support@earlybrightglobal.com" class="footer-link">Support</a>
+      <span>·</span>
+      <span>© 2026 EarlyBright Global LLC</span>
+    </div>
+  </footer>
+</body>
+</html>
